@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey Mama 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 { font-size: 2.2em; }
+    p { font-size: 1.2em; }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Hey Mama 💖</h1>
+  <p id="text">Kya tum mujhe pasand karti ho? 🥺</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <script>
+    let noCount = 0;
+    const texts = [
+      "Ek baar aur soch lo na 🥺",
+      "Sach me No? 😢",
+      "Dil toot jayega 💔",
+      "Last chance 😣",
+      "Bas Yes hi bacha 😈❤️"
+    ];
+
+    const noBtn = document.getElementById("no");
+    const text = document.getElementById("text");
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      if (noCount < 5) {
+        text.innerText = texts[noCount - 1];
+        noBtn.style.left = Math.random() * 200 - 100 + "px";
+        noBtn.style.top = Math.random() * 100 - 50 + "px";
+      } else {
+        noBtn.style.display = "none";
+        text.innerText = "Ab toh Yes hi option hai 😍❤️";
+      }
+    });
+
+    document.getElementById("yes").addEventListener("click", () => {
+      document.body.innerHTML = "<h1>I Love You Mama ❤️😍</h1>";
+    });
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 400);
+  </script>
+</body>
+</html>
